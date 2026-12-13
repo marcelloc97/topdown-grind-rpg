@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://2oed2gbp7f6e"]
+
+[ext_resource type="Script" uid="uid://7ag2gkgmnwxa" path="res://scenes/misc/entity_spawner.gd" id="1_ks1gq"]
+[ext_resource type="Script" uid="uid://3d82t8yjhki1" path="res://scripts/components/sensors/range_component.gd" id="4_qtn45"]
+
+[node name="EntitySpawner" type="Marker3D" unique_id=1737035385]
+process_mode = 1
+gizmo_extents = 0.5
+script = ExtResource("1_ks1gq")
+spawn_mode = 2
+one_shot_at_start = false
+
+[node name="Timers" type="Node" parent="." unique_id=1846333161]
+
+[node name="SpawnCooldown" type="Timer" parent="Timers" unique_id=892919504]
+wait_time = 10.0
+one_shot = true
+
+[node name="RechargeCooldown" type="Timer" parent="Timers" unique_id=32724030]
+wait_time = 3600.0
+one_shot = true
+
+[node name="SpawnRange" type="Area3D" parent="." unique_id=196561475]
+monitorable = false
+script = ExtResource("4_qtn45")
+radius = 10.0
+shape_type = 2
+metadata/_custom_type_script = "uid://3d82t8yjhki1"
+
+[node name="Entities" type="Node3D" parent="." unique_id=1463722163]
+unique_name_in_owner = true

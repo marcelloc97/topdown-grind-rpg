@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://eqhhrbqfy7ye"]
+
+[ext_resource type="Script" uid="uid://pidaum5d4rbr" path="res://scripts/components/stats_component.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://dqmhychted56b" path="res://scenes/actors/player/player.gd" id="1_dqkch"]
+[ext_resource type="Script" uid="uid://didw0lwn6ouvk" path="res://scripts/components/input_component.gd" id="2_qhqgy"]
+[ext_resource type="Script" uid="uid://375nqe7gkek3" path="res://scripts/components/movement_component.gd" id="3_dqkch"]
+[ext_resource type="Script" uid="uid://ciksuoytupnfr" path="res://scripts/components/attack_component.gd" id="5_fp13k"]
+[ext_resource type="Script" uid="uid://btepkfw185w17" path="res://scripts/components/magnet_component.gd" id="5_g2g7f"]
+[ext_resource type="Script" uid="uid://3d82t8yjhki1" path="res://scripts/components/sensors/range_component.gd" id="5_qlg0r"]
+[ext_resource type="Material" uid="uid://dato82rn21qk3" path="res://scenes/actors/player/player_mat.tres" id="6_tuyoq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c2d3t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fjrip"]
+next_pass = ExtResource("6_tuyoq")
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0.14117648, 0.5058824, 0.85882354, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_c2d3t"]
+material = SubResource("StandardMaterial3D_fjrip")
+
+[node name="Player" type="CharacterBody3D" unique_id=1080332645 groups=["playable"]]
+process_mode = 1
+collision_mask = 3
+script = ExtResource("1_dqkch")
+
+[node name="Components" type="Node3D" parent="." unique_id=564189114]
+
+[node name="StatsComponent" type="Node" parent="Components" unique_id=993343105]
+unique_name_in_owner = true
+script = ExtResource("1_3vyb7")
+health = 25.0
+regen = 0.0
+life_steal_chance = 0.0
+life_steal_amount = 0.0
+speed = 1.0
+block_chance = 0.0
+block_amount = 0.0
+evade_chance = 0.0
+crit_chance = 0.0
+crit_damage = 0.0
+base_physical_defense = 0.0
+slash_physical_defense = 0.0
+pierce_physical_defense = 0.0
+blunt_physical_defense = 0.0
+base_physical_damage = 1.0
+slash_damage = 0.0
+pierce_damage = 0.0
+blunt_damage = 0.0
+base_magic_defense = 0.0
+elemental_magic_defense = 0.0
+base_magic_damage = 0.0
+elemental_damage = 0.0
+metadata/_custom_type_script = "uid://pidaum5d4rbr"
+
+[node name="InputComponent" type="Node" parent="Components" unique_id=1651087126]
+unique_name_in_owner = true
+script = ExtResource("2_qhqgy")
+up_axis = &"move_forward"
+right_axis = &"move_right"
+down_axis = &"move_backward"
+left_axis = &"move_left"
+dodge_button = &"ui_confirm"
+
+[node name="MovementComponent" type="Node" parent="Components" unique_id=697357094]
+unique_name_in_owner = true
+script = ExtResource("3_dqkch")
+max_speed = 100.0
+acceleration = 5.0
+deceleration = 40.0
+friction = 200.0
+metadata/_custom_type_script = "uid://375nqe7gkek3"
+
+[node name="AttackComponent" type="Node" parent="Components" unique_id=554178002]
+script = ExtResource("5_fp13k")
+
+[node name="MagnetComponent" type="Node3D" parent="Components" unique_id=80519333 node_paths=PackedStringArray("range_component")]
+script = ExtResource("5_g2g7f")
+range_component = NodePath("MagnetRange")
+
+[node name="MagnetRange" type="Area3D" parent="Components/MagnetComponent" unique_id=1754908851]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_mask = 5
+monitorable = false
+script = ExtResource("5_qlg0r")
+radius = 4.0
+metadata/_custom_type_script = "uid://3d82t8yjhki1"
+
+[node name="AttackRange" type="Area3D" parent="Components" unique_id=1771253572]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+monitorable = false
+script = ExtResource("5_qlg0r")
+shape_type = 2
+metadata/_custom_type_script = "uid://3d82t8yjhki1"
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=545759738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_c2d3t")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=899309235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_c2d3t")

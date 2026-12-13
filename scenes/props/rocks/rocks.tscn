@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://btek77blpyb05"]
+
+[ext_resource type="PackedScene" uid="uid://bujgppfvjp0qb" path="res://scenes/props/rocks/sm_rocks_01.tscn" id="1_bqd8v"]
+[ext_resource type="PackedScene" uid="uid://b10hrafu1hnr7" path="res://scenes/props/rocks/sm_rocks_02.tscn" id="2_ovrt3"]
+[ext_resource type="PackedScene" uid="uid://jubvnebplnyb" path="res://scenes/props/rocks/sm_rocks_03.tscn" id="3_5cpny"]
+[ext_resource type="PackedScene" uid="uid://bknfw4t4i8ufi" path="res://scenes/props/rocks/sm_rocks_04.tscn" id="4_f1us3"]
+[ext_resource type="PackedScene" uid="uid://bn3uy4oaf5kh5" path="res://scenes/props/rocks/sm_rocks_05.tscn" id="5_koa23"]
+[ext_resource type="PackedScene" uid="uid://c7m7wao8wf7m7" path="res://scenes/props/rocks/sm_rocks_06.tscn" id="6_gine1"]
+[ext_resource type="PackedScene" uid="uid://0saaiov0v4lt" path="res://scenes/props/rocks/sm_rocks_07.tscn" id="7_72h3a"]
+[ext_resource type="PackedScene" uid="uid://bu4ixg0gx6u7j" path="res://scenes/props/rocks/sm_rocks_08.tscn" id="8_kmvc6"]
+[ext_resource type="PackedScene" uid="uid://bd22pnuyk2dr" path="res://scenes/props/rocks/sm_rocks_09.tscn" id="9_g2jkb"]
+[ext_resource type="PackedScene" uid="uid://dlx3opxomhk60" path="res://scenes/props/rocks/sm_rocks_10.tscn" id="10_r0jva"]
+[ext_resource type="PackedScene" uid="uid://b8mof5te4kdx1" path="res://scenes/props/rocks/sm_rocks_11.tscn" id="11_n0xtj"]
+
+[node name="Rocks" type="Node3D" unique_id=1435278347]
+
+[node name="SM_Rocks_01" parent="." unique_id=581290537 instance=ExtResource("1_bqd8v")]
+
+[node name="SM_Rocks_02" parent="." unique_id=882634959 instance=ExtResource("2_ovrt3")]
+
+[node name="SM_Rocks_03" parent="." unique_id=1162746034 instance=ExtResource("3_5cpny")]
+
+[node name="SM_Rocks_04" parent="." unique_id=2084699611 instance=ExtResource("4_f1us3")]
+
+[node name="SM_Rocks_05" parent="." unique_id=1958127282 instance=ExtResource("5_koa23")]
+
+[node name="SM_Rocks_06" parent="." unique_id=1329495741 instance=ExtResource("6_gine1")]
+
+[node name="SM_Rocks_07" parent="." unique_id=1807340546 instance=ExtResource("7_72h3a")]
+
+[node name="SM_Rocks_08" parent="." unique_id=439324670 instance=ExtResource("8_kmvc6")]
+
+[node name="SM_Rocks_09" parent="." unique_id=1094168067 instance=ExtResource("9_g2jkb")]
+
+[node name="SM_Rocks_10" parent="." unique_id=214031253 instance=ExtResource("10_r0jva")]
+
+[node name="SM_Rocks_11" parent="." unique_id=326079194 instance=ExtResource("11_n0xtj")]

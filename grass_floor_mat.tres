@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://der50wymjvv2d"]
+
+[resource]
+albedo_color = Color(0.38146797, 0.7341448, 0.25887415, 1)
+texture_filter = 5
+stencil_flags = 2

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://p17h6d6ptjma"]
+
+[ext_resource type="Script" uid="uid://3d82t8yjhki1" path="res://scripts/components/sensors/range_component.gd" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://cb4j0nu4ygy26" path="res://scenes/actors/enemy.gd" id="1_qkj82"]
+[ext_resource type="Script" uid="uid://375nqe7gkek3" path="res://scripts/components/movement_component.gd" id="2_35asm"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4f4aa"]
+radius = 0.4
+height = 1.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_c66w2"]
+radius = 0.4
+height = 1.5
+
+[node name="Enemy" type="CharacterBody3D" unique_id=2092787645]
+collision_mask = 3
+script = ExtResource("1_qkj82")
+
+[node name="MovementComponent" type="Node" parent="." unique_id=855789326]
+unique_name_in_owner = true
+script = ExtResource("2_35asm")
+metadata/_custom_type_script = "uid://375nqe7gkek3"
+
+[node name="DetectionRange" type="Area3D" parent="." unique_id=667997106]
+monitorable = false
+script = ExtResource("1_7p1mj")
+radius = 8.0
+shape_type = 2
+metadata/_custom_type_script = "uid://3d82t8yjhki1"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=938335289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("CapsuleShape3D_4f4aa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1160331143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("CapsuleMesh_c66w2")

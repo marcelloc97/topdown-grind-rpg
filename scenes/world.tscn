@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cxxudfjwltj5e"]
+
+[ext_resource type="PackedScene" uid="uid://eqhhrbqfy7ye" path="res://scenes/actors/player/player.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://dlo4arntwhp3u" path="res://scenes/misc/camera.tscn" id="2_rwgxs"]
+[ext_resource type="Material" uid="uid://der50wymjvv2d" path="res://grass_floor_mat.tres" id="3_qfnet"]
+[ext_resource type="PackedScene" uid="uid://2oed2gbp7f6e" path="res://scenes/misc/entity_spawner.tscn" id="7_i7141"]
+[ext_resource type="Script" uid="uid://bsuj3x6e1ijx4" path="res://scripts/utils/resources/entity_spawn_config.gd" id="8_7r4gi"]
+[ext_resource type="PackedScene" uid="uid://c8dlf7rhi5lio" path="res://scenes/blender_coin_test.tscn" id="9_7r4gi"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7r4gi"]
+
+[sub_resource type="Sky" id="Sky_nblc3"]
+sky_material = SubResource("ProceduralSkyMaterial_7r4gi")
+
+[sub_resource type="Environment" id="Environment_5ml1w"]
+background_mode = 2
+sky = SubResource("Sky_nblc3")
+ambient_light_source = 3
+ssao_enabled = true
+glow_enabled = true
+adjustment_enabled = true
+adjustment_brightness = 0.94
+adjustment_contrast = 1.05
+adjustment_saturation = 1.06
+
+[sub_resource type="Resource" id="Resource_i7141"]
+script = ExtResource("8_7r4gi")
+amount_available = 100
+metadata/_custom_type_script = "uid://bsuj3x6e1ijx4"
+
+[node name="World" type="Node3D" unique_id=895466265]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1060942277]
+environment = SubResource("Environment_5ml1w")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1998117497]
+transform = Transform3D(1, 0, 0, 0, 0.56138754, 0.82755303, 0, -0.82755303, 0.56138754, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1080332645 instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.013160706, 0)
+
+[node name="CameraRoot" parent="." unique_id=1275040693 node_paths=PackedStringArray("target") instance=ExtResource("2_rwgxs")]
+target = NodePath("../Player")
+max_zoom_distance = 60.0
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1198260172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014010668, -0.5, 0.010557175)
+use_collision = true
+collision_layer = 2
+collision_mask = 5
+size = Vector3(200, 1, 200)
+material = ExtResource("3_qfnet")
+
+[node name="EntitySpawner" parent="." unique_id=1737035385 instance=ExtResource("7_i7141")]
+entities_to_spawn_test = Dictionary[PackedScene, ExtResource("8_7r4gi")]({
+ExtResource("9_7r4gi"): SubResource("Resource_i7141")
+})
+max_spawn_allowed = 9999
+spawn_rate = 0.001
+snap_to_floor = false
+spawn_y_offset = 5.0
